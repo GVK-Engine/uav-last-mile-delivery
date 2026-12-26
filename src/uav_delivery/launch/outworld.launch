@@ -1,0 +1,26 @@
+<launch>
+  <!-- Launch Gazebo with custom outdoor world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find uav_delivery)/worlds/outdoor.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+  </include>
+
+  <!-- Spawn car -->
+  <node name="spawn_car" pkg="gazebo_ros" type="spawn_model"
+        args="-file $(find uav_delivery)/models/pickup/model.sdf -sdf -model pickup -x -30 -y 0 -z 0"
+        output="screen" />
+
+  <!-- Spawn UAV -->
+  <node name="spawn_uav" pkg="gazebo_ros" type="spawn_model"
+        args="-file $(find uav_delivery)/models/uav/model.sdf -sdf -model uav -x -29.55 -y 0.08 -z 2.0"
+        output="screen" />
+
+  <!-- Spawn Boxes -->
+  <node name="spawn_boxes" pkg="uav_delivery" type="box_spawner.py" output="screen" />
+
+  <!-- Link Attacher Plugin Node -->
+  <!--node name="link_attacher" pkg="gazebo_ros_link_attacher" type="gazebo_ros_link_attacher_node" output="screen" /-->
+</launch>

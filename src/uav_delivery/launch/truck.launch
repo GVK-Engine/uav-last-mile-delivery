@@ -1,0 +1,6 @@
+<launch>
+  <!-- Run the UAV Delivery Controller Node -->
+  <node name="truck_driver" pkg="uav_delivery" type="truck_driver.py"
+        output="screen" />
+</launch>
+
